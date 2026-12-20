@@ -1,0 +1,43 @@
+{
+  "name": "@memoryos/api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/server.ts",
+  "types": "./src/server.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts"
+  },
+  "dependencies": {
+    "@clerk/backend": "^1.0.0",
+    "@fastify/cors": "^8.4.0",
+    "@fastify/helmet": "^11.1.1",
+    "@fastify/multipart": "^7.7.0",
+    "@google/genai": "^2.17.1",
+    "@memoryos/ai": "workspace:*",
+    "@memoryos/auth": "workspace:*",
+    "@memoryos/memory-engine": "workspace:*",
+    "@memoryos/schemas": "workspace:*",
+    "@memoryos/storage": "workspace:*",
+    "@memoryos/studio-engine": "workspace:*",
+    "@memoryos/types": "workspace:*",
+    "@memoryos/whatsapp": "workspace:*",
+    "dotenv": "^16.4.5",
+    "drizzle-orm": "^0.30.0",
+    "fastify": "^4.26.0",
+    "fastify-plugin": "^4.5.1",
+    "postgres": "^3.4.4",
+    "sharp": "^0.33.0",
+    "svix": "^1.99.1",
+    "unzipper": "^0.12.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.19.12",
+    "tsx": "^4.7.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@memoryos/memory-engine",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@memoryos/types": "workspace:*",
+    "@memoryos/schemas": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

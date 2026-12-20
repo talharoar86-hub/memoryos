@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #3b1f38;
+    --color-primary-accent: #e89aae;
+    --color-background: #fff9f7;
+    --color-ink: #171318;
+    --color-muted-lavender: #c9b7d8;
+    --color-soft-peach: #f5d8d0;
+    --color-soft-sage: #afc8b7;
+    --color-warm-ivory: #fff9f7;
+    --color-text-primary: #171318;
+    --color-text-secondary: #6b655a;
+    --color-text-muted: #a8a49b;
+
+    --font-sans: "Segoe UI", sans-serif;
+    --font-manrope: var(--font-sans);
+    --font-dm-sans: var(--font-sans);
+    --font-playfair: var(--font-sans);
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-ink);
+    background: var(--color-warm-ivory);
+    font-family: var(--font-manrope);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-5 py-16 md:px-12 md:py-28 lg:px-20 lg:py-32;
+  }
+
+  .container-custom {
+    @apply mx-auto max-w-7xl;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary to-primary-accent;
+  }
+
+  .glass-panel {
+    @apply bg-white/75 backdrop-blur-xl border border-white/60 shadow-soft;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/70 shadow-soft hover:shadow-medium transition-all duration-300;
+  }
+
+  .nav-glass {
+    @apply bg-white/85 backdrop-blur-xl border border-white/50 shadow-soft;
+  }
+
+  .dark-glass-card {
+    @apply bg-primary/95 text-white backdrop-blur-xl border border-white/10 shadow-elevated;
+  }
+
+  .watermark-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.02;
+    background-image: url('/watermark.png');
+    background-repeat: repeat;
+    background-position: center;
+  }
+
+  .watermark-logo {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    width: 80px;
+    height: 80px;
+    opacity: 0.04;
+    z-index: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes splashLogoAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.splash-logo-appear {
+  animation: splashLogoAppear 1.5s ease-out forwards;
+}
+
+.splash-fade-out {
+  animation: splashFadeOut 1s ease-in forwards;
+  animation-delay: 3s;
+}
+
+@keyframes typing {
+  from {
+    width: 0ch;
+  }
+  to {
+    width: 7ch;
+  }
+}
+
+.typing-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0ch;
+  animation: typing 1.5s steps(8) 1.5s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

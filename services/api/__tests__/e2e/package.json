@@ -1,0 +1,8 @@
+{
+  "name": "@memoryos/api-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "tsx __tests__/e2e/verify-mvp0-pipeline.ts"
+  }
+}

@@ -1,0 +1,97 @@
+import { z } from 'zod';
+import {
+  StudioCategorySchema,
+  StudioTemplateTypeSchema,
+  StudioSourceTypeSchema,
+  StudioCreationStatusSchema,
+  StudioOutputTypeSchema,
+  StudioJobStatusSchema,
+} from './studio-enums';
+
+export const StudioThemeSchema = z.object({
+  id: z.string().min(1).max(100),
+  name: z.string().min(1).max(255),
+  description: z.string().nullable().optional(),
+  previewUrl: z.string().url().nullable().optional(),
+  typography: z.record(z.any()).default({}),
+  colors: z.record(z.any()).default({}),
+  spacing: z.record(z.any()).default({}),
+  effects: z.record(z.any()).default({}),
+  borderRadius: z.record(z.any()).default({}),
+  animation: z.record(z.any()).default({}),
+  config: z.record(z.any()).default({}),
+  isActive: z.boolean().default(true),
+  createdAt: z.coerce.date().optional(),
+  updatedAt: z.coerce.date().optional(),
+});
+
+export const StudioTemplateSchema = z.object({
+  id: z.string().min(1).max(100),
+  name: z.string().min(1).max(255),
+  slug: z.string().min(1).max(255),
+  description: z.string().nullable().optional(),
+  category: StudioCategorySchema,
+  type: StudioTemplateTypeSchema,
+  thumbnailUrl: z.string().url().nullable().optional(),
+  previewUrl: z.string().url().nullable().optional(),
+  themeId: z.string().max(100).nullable().optional(),
+  schemaVersion: z.number().int().nonnegative().default(1),
+  templateDefinition: z.record(z.any()),
+  requiredFields: z.array(z.string()).default([]),
+  optionalFields: z.array(z.string()).default([]),
+  sourceTypes: z.array(StudioSourceTypeSchema).default([]),
+  isFree: z.boolean().default(true),
+  isPremium: z.boolean().default(false),
+  price: z.number().int().nonnegative().nullable().optional(),
+  currency: z.string().length(3).default('USD'),
+  discountPercent: z.number().int().min(0).max(100).default(0),
+  finalPrice: z.number().int().nonnegative().nullable().optional(),
+  isNew: z.boolean().default(false),
+  isPopular: z.boolean().default(false),
+  isActive: z.boolean().default(true),
+  sortOrder: z.number().int().default(0),
+  createdAt: z.coerce.date().optional(),
+  updatedAt: z.coerce.date().optional(),
+});
+
+export const StudioCreationSchema = z.object({
+  id: z.string().uuid().optional(),
+  userId: z.string().uuid(),
+  relationshipId: z.string().uuid().nullable().optional(),
+  templateId: z.string().min(1).max(100),
+  themeId: z.string().max(100).nullable().optional(),
+  sourceType: StudioSourceTypeSchema,
+  sourceId: z.string().min(1).max(100),
+  inputSnapshot: z.record(z.any()),
+  outputType: StudioOutputTypeSchema.default('IMAGE'),
+  status: StudioCreationStatusSchema.default('QUEUED'),
+  outputUrl: z.string().url().nullable().optional(),
+  thumbnailUrl: z.string().url().nullable().optional(),
+  metadata: z.record(z.any()).default({}),
+  errorCode: z.string().max(100).nullable().optional(),
+  errorMessage: z.string().nullable().optional(),
+  createdAt: z.coerce.date().optional(),
+  updatedAt: z.coerce.date().optional(),
+});
+
+export const StudioGenerationJobSchema = z.object({
+  id: z.string().uuid().optional(),
+  creationId: z.string().uuid(),
+  status: StudioJobStatusSchema.default('QUEUED'),
+  provider: z.string().max(100).nullable().optional(),
+  payload: z.record(z.any()).default({}),
+  result: z.record(z.any()).nullable().optional(),
+  errorCode: z.string().max(100).nullable().optional(),
+  errorMessage: z.string().nullable().optional(),
+  startedAt: z.coerce.date().nullable().optional(),
+  completedAt: z.coerce.date().nullable().optional(),
+  createdAt: z.coerce.date().optional(),
+  updatedAt: z.coerce.date().optional(),
+});
+
+export const StudioGenerateRequestSchema = z.object({
+  templateId: z.string().min(1).max(100),
+  themeId: z.string().max(100).nullable().optional(),
+  sourceType: StudioSourceTypeSchema,
+  sourceId: z.string().min(1).max(100),
+});

@@ -1,0 +1,2 @@
+Determine if the following message or document is a WhatsApp export or a manually recorded memory entry.
+Respond with either "AI" or "MANUAL".

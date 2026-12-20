@@ -1,0 +1,27 @@
+{
+    "name":  "@memoryos/admin",
+    "version":  "1.0.0",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "next dev --port 3003",
+                    "build":  "next build",
+                    "start":  "next start",
+                    "lint":  "next lint",
+                    "typecheck":  "tsc --noEmit"
+                },
+    "dependencies":  {
+                         "next":  "^14.2.0",
+                         "react":  "^18.3.0",
+                         "react-dom":  "^18.3.0",
+                         "@memoryos/ui":  "workspace:*",
+                         "@memoryos/themes":  "workspace:*",
+                         "@memoryos/api-client":  "workspace:*",
+                         "@memoryos/types":  "workspace:*",
+                         "@memoryos/auth":  "workspace:*"
+                     },
+    "devDependencies":  {
+                            "typescript":  "^5.4.5",
+                            "@types/react":  "^18.3.0",
+                            "@types/react-dom":  "^18.3.0"
+                        }
+}

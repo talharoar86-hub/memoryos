@@ -1,0 +1,30 @@
+export const authAppearance = {
+  layout: {
+    unsafe_disableDevelopmentModeWarnings: true,
+  },
+  variables: {
+    colorPrimary: '#3B1F38',
+    colorPrimaryForeground: '#FFFFFF',
+    colorBackground: '#FFFFFF',
+    colorInputBackground: '#FFFFFF',
+    colorInputText: '#171318',
+    colorText: '#171318',
+    colorTextSecondary: '#6B655A',
+    colorDanger: '#E89AAE',
+    borderRadius: '12px',
+    fontFamily: '"Segoe UI", sans-serif',
+  },
+  elements: {
+    rootBox: 'auth-clerk',
+    cardBox: 'auth-clerk-card',
+    card: 'auth-clerk-card',
+    logoBox: 'auth-clerk-hide',
+    headerTitle: 'auth-clerk-hide',
+    headerSubtitle: 'auth-clerk-hide',
+    footerPages: 'auth-clerk-hide',
+    footer: 'auth-clerk-footer',
+    socialButtonsBlockButton: 'auth-clerk-social',
+    formButtonPrimary: 'auth-clerk-submit',
+    footerActionLink: 'auth-clerk-link',
+  },
+};

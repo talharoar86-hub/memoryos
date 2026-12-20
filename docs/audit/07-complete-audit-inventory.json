@@ -1,0 +1,2889 @@
+{
+  "generatedAt": "2026-10-12",
+  "canva": {
+    "created": false,
+    "reason": "No Canva tool is available in this environment."
+  },
+  "countingRules": {
+    "screens": "One row per apps/app page.tsx, plus 7 marketing pages, admin, mobile entry, Create hub, and memory composer. Layouts are excluded.",
+    "entities": "One row per Drizzle pgTable in database/src/schema.",
+    "apis": "One row per fastify.get/post/put/patch/delete registration under services/api/src.",
+    "settings": "One row per discovered user or collection preference control, plus account deletion and the disabled data export.",
+    "editFlows": "One row per distinct mutate flow, not per field.",
+    "findings": "One row per evidence-backed issue. Potential items say they were not exploit-tested."
+  },
+  "counts": {
+    "screens": 75,
+    "screenStatus": {
+      "NEEDS VERIFICATION": 50,
+      "VERIFIED COMPLETE": 6,
+      "PARTIAL": 17,
+      "UI ONLY": 2
+    },
+    "entities": 35,
+    "apis": 148,
+    "settings": 20,
+    "editFlows": 19,
+    "findings": 15,
+    "roadmap": 13
+  },
+  "screens": [
+    {
+      "id": "SCR-001",
+      "name": "/forgot-password/:forgot-password*",
+      "route": "/forgot-password/:forgot-password*",
+      "source": "apps/app/src/app/(auth)/forgot-password/[[...forgot-password]]/page.tsx",
+      "purpose": "Reset a password through Clerk.",
+      "ui": "See source",
+      "data": "@clerk/nextjs",
+      "functionality": "Source file is 51 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(auth)/forgot-password/[[...forgot-password]]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-002",
+      "name": "/sign-in/:sign-in*",
+      "route": "/sign-in/:sign-in*",
+      "source": "apps/app/src/app/(auth)/sign-in/[[...sign-in]]/page.tsx",
+      "purpose": "Sign in through Clerk.",
+      "ui": "See source",
+      "data": "@clerk/nextjs; @/lib/authAppearance",
+      "functionality": "Source file is 39 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(auth)/sign-in/[[...sign-in]]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-003",
+      "name": "/sign-up/:sign-up*",
+      "route": "/sign-up/:sign-up*",
+      "source": "apps/app/src/app/(auth)/sign-up/[[...sign-up]]/page.tsx",
+      "purpose": "Create an account through Clerk.",
+      "ui": "See source",
+      "data": "@clerk/nextjs; @/lib/authAppearance",
+      "functionality": "Source file is 41 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(auth)/sign-up/[[...sign-up]]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-004",
+      "name": "/collection/:id/activity",
+      "route": "/collection/:id/activity",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/activity/page.tsx",
+      "purpose": "Collection activity.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 227 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/activity/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-005",
+      "name": "/collection/:id/add-memory",
+      "route": "/collection/:id/add-memory",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/add-memory/page.tsx",
+      "purpose": "Redirect legacy add-memory links into the collection memories composer.",
+      "ui": "See source",
+      "data": "",
+      "functionality": "Source file is 25 lines. Flags: none.",
+      "status": "VERIFIED COMPLETE",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/add-memory/page.tsx",
+      "remaining": "Static source review only. Not clicked in a running browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-006",
+      "name": "/collection/:id/invite",
+      "route": "/collection/:id/invite",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/invite/page.tsx",
+      "purpose": "Create a collection invite.",
+      "ui": "FETCH, STATE",
+      "data": "@/hooks/useData; @memoryos/api-client; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 99 lines. Flags: FETCH, STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/invite/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-007",
+      "name": "/collection/:id/members",
+      "route": "/collection/:id/members",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/members/page.tsx",
+      "purpose": "Collection members.",
+      "ui": "FETCH",
+      "data": "@/hooks/useData; @memoryos/api-client; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 88 lines. Flags: FETCH.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/members/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-008",
+      "name": "/collection/:id/memories",
+      "route": "/collection/:id/memories",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/memories/page.tsx",
+      "purpose": "Collection memory list, filters, and manual memory creation.",
+      "ui": "FETCH, STATE",
+      "data": "@/hooks/useData; @/hooks/useMemoryLibrary; @/components/MemoryCard; @/components/AddMemoryModal",
+      "functionality": "Source file is 563 lines. Flags: FETCH, STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/memories/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-009",
+      "name": "/collection/:id/on-this-day",
+      "route": "/collection/:id/on-this-day",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/on-this-day/page.tsx",
+      "purpose": "Memories and chats from this calendar day in prior years.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 48 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/on-this-day/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-010",
+      "name": "/collection/:id",
+      "route": "/collection/:id",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/page.tsx",
+      "purpose": "Collection overview.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/lib/mediaFetchQueue; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 318 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-011",
+      "name": "/collection/:id/settings",
+      "route": "/collection/:id/settings",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/settings/page.tsx",
+      "purpose": "Collection settings, members, and deletion.",
+      "ui": "COMING_SOON, PLACEHOLDER, FETCH, STATE",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState; @memoryos/api-client",
+      "functionality": "Source file is 1568 lines. Flags: COMING_SOON, PLACEHOLDER, FETCH, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/settings/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-012",
+      "name": "/collection/:id/story/generating",
+      "route": "/collection/:id/story/generating",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/story/generating/page.tsx",
+      "purpose": "Show story generation progress.",
+      "ui": "STATE",
+      "data": "@memoryos/api-client; @/hooks/useData",
+      "functionality": "Source file is 67 lines. Flags: STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/story/generating/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-013",
+      "name": "/collection/:id/story",
+      "route": "/collection/:id/story",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/story/page.tsx",
+      "purpose": "Collection story home.",
+      "ui": "See source",
+      "data": "@/components/story/CollectionStoryHome",
+      "functionality": "Source file is 11 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/story/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-014",
+      "name": "/collection/:id/story/:storyId/edit",
+      "route": "/collection/:id/story/:storyId/edit",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/story/[storyId]/edit/page.tsx",
+      "purpose": "Edit a story draft.",
+      "ui": "See source",
+      "data": "@/components/story/StoryEditor",
+      "functionality": "Source file is 10 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/story/[storyId]/edit/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-015",
+      "name": "/collection/:id/story/:storyId",
+      "route": "/collection/:id/story/:storyId",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/story/[storyId]/page.tsx",
+      "purpose": "Read a story.",
+      "ui": "See source",
+      "data": "@/components/StoryReader",
+      "functionality": "Source file is 19 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/story/[storyId]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-016",
+      "name": "/collection/:id/timeline",
+      "route": "/collection/:id/timeline",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/timeline/page.tsx",
+      "purpose": "Collection timeline.",
+      "ui": "STATE",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 232 lines. Flags: STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/timeline/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-017",
+      "name": "/collection/:id/wrapped",
+      "route": "/collection/:id/wrapped",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/wrapped/page.tsx",
+      "purpose": "Collection Wrapped list.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState; @/lib/returnTo",
+      "functionality": "Source file is 174 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/wrapped/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-018",
+      "name": "/collection/:id/wrapped/:wrappedId",
+      "route": "/collection/:id/wrapped/:wrappedId",
+      "source": "apps/app/src/app/(dashboard)/collection/[id]/wrapped/[wrappedId]/page.tsx",
+      "purpose": "Read a Wrapped recap.",
+      "ui": "See source",
+      "data": "@/components/WrappedReader",
+      "functionality": "Source file is 19 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/wrapped/[wrappedId]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-019",
+      "name": "/collections",
+      "route": "/collections",
+      "source": "apps/app/src/app/(dashboard)/collections/page.tsx",
+      "purpose": "List collections the user can open.",
+      "ui": "STATE",
+      "data": "@/hooks/useData; @/components/CreateFlow; @/components/EmptyState; @/components/LoadingState",
+      "functionality": "Source file is 176 lines. Flags: STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/collections/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-020",
+      "name": "/home",
+      "route": "/home",
+      "source": "apps/app/src/app/(dashboard)/home/page.tsx",
+      "purpose": "Home dashboard for collections, memories, and create entry.",
+      "ui": "See source",
+      "data": "@clerk/nextjs; @/hooks/useData; @/components/CreateFlow; @/components/LoadingState",
+      "functionality": "Source file is 35 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/home/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-021",
+      "name": "/memories",
+      "route": "/memories",
+      "source": "apps/app/src/app/(dashboard)/memories/page.tsx",
+      "purpose": "Global memory library.",
+      "ui": "PLACEHOLDER, STATE",
+      "data": "@/hooks/useData; @/hooks/useMemoryLibrary; @/contexts/RelationshipContext; @/components/CreateFlow",
+      "functionality": "Source file is 755 lines. Flags: PLACEHOLDER, STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-022",
+      "name": "/memories/:id/evidence",
+      "route": "/memories/:id/evidence",
+      "source": "apps/app/src/app/(dashboard)/memories/[id]/evidence/page.tsx",
+      "purpose": "Source messages behind a memory.",
+      "ui": "See source",
+      "data": "",
+      "functionality": "Source file is 13 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/[id]/evidence/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-023",
+      "name": "/memories/:id/export",
+      "route": "/memories/:id/export",
+      "source": "apps/app/src/app/(dashboard)/memories/[id]/export/page.tsx",
+      "purpose": "Memory export.",
+      "ui": "See source",
+      "data": "",
+      "functionality": "Source file is 13 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/[id]/export/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-024",
+      "name": "/memories/:id/export/preview",
+      "route": "/memories/:id/export/preview",
+      "source": "apps/app/src/app/(dashboard)/memories/[id]/export/preview/page.tsx",
+      "purpose": "Export preview.",
+      "ui": "See source",
+      "data": "@/components/memory/detail/ExportPreviewScreen",
+      "functionality": "Source file is 7 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/[id]/export/preview/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-025",
+      "name": "/memories/:id/location",
+      "route": "/memories/:id/location",
+      "source": "apps/app/src/app/(dashboard)/memories/[id]/location/page.tsx",
+      "purpose": "Memory location.",
+      "ui": "See source",
+      "data": "@/components/memory/detail/LocationScreen",
+      "functionality": "Source file is 8 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/[id]/location/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-026",
+      "name": "/memories/:id/media",
+      "route": "/memories/:id/media",
+      "source": "apps/app/src/app/(dashboard)/memories/[id]/media/page.tsx",
+      "purpose": "Memory media.",
+      "ui": "See source",
+      "data": "",
+      "functionality": "Source file is 13 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/[id]/media/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-027",
+      "name": "/memories/:id",
+      "route": "/memories/:id",
+      "source": "apps/app/src/app/(dashboard)/memories/[id]/page.tsx",
+      "purpose": "Memory detail.",
+      "ui": "FETCH, STATE",
+      "data": "@/lib/returnTo; @/hooks/useData; @/components/EmptyState; @/components/ErrorState",
+      "functionality": "Source file is 170 lines. Flags: FETCH, STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/[id]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-028",
+      "name": "/memories/:id/share",
+      "route": "/memories/:id/share",
+      "source": "apps/app/src/app/(dashboard)/memories/[id]/share/page.tsx",
+      "purpose": "Share preview.",
+      "ui": "See source",
+      "data": "",
+      "functionality": "Source file is 13 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/[id]/share/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-029",
+      "name": "/memories/:id/share/ready",
+      "route": "/memories/:id/share/ready",
+      "source": "apps/app/src/app/(dashboard)/memories/[id]/share/ready/page.tsx",
+      "purpose": "Share link ready state.",
+      "ui": "See source",
+      "data": "@/components/memory/detail/ShareReadyScreen",
+      "functionality": "Source file is 8 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/memories/[id]/share/ready/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-030",
+      "name": "/notifications",
+      "route": "/notifications",
+      "source": "apps/app/src/app/(dashboard)/notifications/page.tsx",
+      "purpose": "In-app notification list.",
+      "ui": "FETCH",
+      "data": "@/hooks/useData; @memoryos/api-client; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 51 lines. Flags: FETCH.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/notifications/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-031",
+      "name": "/settings/about",
+      "route": "/settings/about",
+      "source": "apps/app/src/app/(dashboard)/settings/about/page.tsx",
+      "purpose": "Static about page.",
+      "ui": "See source",
+      "data": "",
+      "functionality": "Source file is 71 lines. Flags: none.",
+      "status": "VERIFIED COMPLETE",
+      "evidence": "apps/app/src/app/(dashboard)/settings/about/page.tsx",
+      "remaining": "Static source review only. Not clicked in a running browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-032",
+      "name": "/settings/account",
+      "route": "/settings/account",
+      "source": "apps/app/src/app/(dashboard)/settings/account/page.tsx",
+      "purpose": "Show account identity and open Clerk security.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @clerk/nextjs",
+      "functionality": "Source file is 97 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/settings/account/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-033",
+      "name": "/settings/ai",
+      "route": "/settings/ai",
+      "source": "apps/app/src/app/(dashboard)/settings/ai/page.tsx",
+      "purpose": "Store AI tone and auto-suggest preference.",
+      "ui": "FETCH, STATE",
+      "data": "@/hooks/useData",
+      "functionality": "Source file is 186 lines. Flags: FETCH, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/settings/ai/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-034",
+      "name": "/settings/appearance",
+      "route": "/settings/appearance",
+      "source": "apps/app/src/app/(dashboard)/settings/appearance/page.tsx",
+      "purpose": "Store theme and date-format preferences.",
+      "ui": "FETCH, STATE",
+      "data": "@/hooks/useData",
+      "functionality": "Source file is 191 lines. Flags: FETCH, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/settings/appearance/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-035",
+      "name": "/settings/collections",
+      "route": "/settings/collections",
+      "source": "apps/app/src/app/(dashboard)/settings/collections/page.tsx",
+      "purpose": "Store default collection, visibility, permission, and sharing preferences.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 386 lines. Flags: none.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/settings/collections/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-036",
+      "name": "/settings/delete-account",
+      "route": "/settings/delete-account",
+      "source": "apps/app/src/app/(dashboard)/settings/delete-account/page.tsx",
+      "purpose": "Confirm and request account deletion.",
+      "ui": "PLACEHOLDER, STATE",
+      "data": "@clerk/nextjs; @/hooks/useData; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 310 lines. Flags: PLACEHOLDER, STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/settings/delete-account/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-037",
+      "name": "/settings/help",
+      "route": "/settings/help",
+      "source": "apps/app/src/app/(dashboard)/settings/help/page.tsx",
+      "purpose": "Static help FAQ.",
+      "ui": "See source",
+      "data": "",
+      "functionality": "Source file is 74 lines. Flags: none.",
+      "status": "VERIFIED COMPLETE",
+      "evidence": "apps/app/src/app/(dashboard)/settings/help/page.tsx",
+      "remaining": "Static source review only. Not clicked in a running browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-038",
+      "name": "/settings/notifications",
+      "route": "/settings/notifications",
+      "source": "apps/app/src/app/(dashboard)/settings/notifications/page.tsx",
+      "purpose": "Store email and in-app notification preferences.",
+      "ui": "FETCH, STATE",
+      "data": "@/hooks/useData",
+      "functionality": "Source file is 143 lines. Flags: FETCH, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/settings/notifications/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-039",
+      "name": "/settings",
+      "route": "/settings",
+      "source": "apps/app/src/app/(dashboard)/settings/page.tsx",
+      "purpose": "Settings hub.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @clerk/nextjs",
+      "functionality": "Source file is 329 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/settings/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-040",
+      "name": "/settings/privacy",
+      "route": "/settings/privacy",
+      "source": "apps/app/src/app/(dashboard)/settings/privacy/page.tsx",
+      "purpose": "Store default memory visibility.",
+      "ui": "FETCH, STATE",
+      "data": "@/hooks/useData",
+      "functionality": "Source file is 143 lines. Flags: FETCH, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/settings/privacy/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-041",
+      "name": "/settings/profile",
+      "route": "/settings/profile",
+      "source": "apps/app/src/app/(dashboard)/settings/profile/page.tsx",
+      "purpose": "Edit name, bio, and avatar.",
+      "ui": "PLACEHOLDER, FETCH, STATE",
+      "data": "@/hooks/useData; @memoryos/api-client; @clerk/nextjs",
+      "functionality": "Source file is 245 lines. Flags: PLACEHOLDER, FETCH, STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/settings/profile/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-042",
+      "name": "/settings/storage",
+      "route": "/settings/storage",
+      "source": "apps/app/src/app/(dashboard)/settings/storage/page.tsx",
+      "purpose": "Estimate media storage from loaded memories.",
+      "ui": "COMING_SOON, STATE",
+      "data": "@memoryos/api-client; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 193 lines. Flags: COMING_SOON, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/settings/storage/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-043",
+      "name": "/stories",
+      "route": "/stories",
+      "source": "apps/app/src/app/(dashboard)/stories/page.tsx",
+      "purpose": "Redirect the retired global stories list to Collections.",
+      "ui": "See source",
+      "data": "@/components/LoadingState",
+      "functionality": "Source file is 21 lines. Flags: none.",
+      "status": "VERIFIED COMPLETE",
+      "evidence": "apps/app/src/app/(dashboard)/stories/page.tsx",
+      "remaining": "Static source review only. Not clicked in a running browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-044",
+      "name": "/stories/:id",
+      "route": "/stories/:id",
+      "source": "apps/app/src/app/(dashboard)/stories/[id]/page.tsx",
+      "purpose": "Resolve a legacy story link and redirect into its collection.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/lib/returnTo; @/components/LoadingState; @/components/EmptyState",
+      "functionality": "Source file is 51 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/stories/[id]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-045",
+      "name": "/studio/create",
+      "route": "/studio/create",
+      "source": "apps/app/src/app/(dashboard)/studio/create/page.tsx",
+      "purpose": "Start a Studio creation.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState; @/components/empty-states/StudioEmptyIllustration",
+      "functionality": "Source file is 304 lines. Flags: none.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/studio/create/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-046",
+      "name": "/studio/create/:templateId",
+      "route": "/studio/create/:templateId",
+      "source": "apps/app/src/app/(dashboard)/studio/create/[templateId]/page.tsx",
+      "purpose": "Fill a Studio template and generate.",
+      "ui": "COMING_SOON",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState; @/components/empty-states/StudioEmptyIllustration",
+      "functionality": "Source file is 458 lines. Flags: COMING_SOON.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/studio/create/[templateId]/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-047",
+      "name": "/studio/creations",
+      "route": "/studio/creations",
+      "source": "apps/app/src/app/(dashboard)/studio/creations/page.tsx",
+      "purpose": "List Studio creations.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/components/EmptyState; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 100 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/studio/creations/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-048",
+      "name": "/studio/creations/:id",
+      "route": "/studio/creations/:id",
+      "source": "apps/app/src/app/(dashboard)/studio/creations/[id]/page.tsx",
+      "purpose": "Open one Studio creation.",
+      "ui": "PLACEHOLDER, STATE",
+      "data": "@/hooks/useData; @memoryos/api-client; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 247 lines. Flags: PLACEHOLDER, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/studio/creations/[id]/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-049",
+      "name": "/studio",
+      "route": "/studio",
+      "source": "apps/app/src/app/(dashboard)/studio/page.tsx",
+      "purpose": "Studio template gallery.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/components/EmptyState; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 217 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/studio/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-050",
+      "name": "/studio/templates/:id",
+      "route": "/studio/templates/:id",
+      "source": "apps/app/src/app/(dashboard)/studio/templates/[id]/page.tsx",
+      "purpose": "Template detail and generation.",
+      "ui": "COMING_SOON",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState; @/components/empty-states/StudioEmptyIllustration",
+      "functionality": "Source file is 539 lines. Flags: COMING_SOON.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/studio/templates/[id]/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-051",
+      "name": "/wrapped",
+      "route": "/wrapped",
+      "source": "apps/app/src/app/(dashboard)/wrapped/page.tsx",
+      "purpose": "Redirect the retired global Wrapped list to Collections.",
+      "ui": "See source",
+      "data": "@/components/LoadingState",
+      "functionality": "Source file is 21 lines. Flags: none.",
+      "status": "VERIFIED COMPLETE",
+      "evidence": "apps/app/src/app/(dashboard)/wrapped/page.tsx",
+      "remaining": "Static source review only. Not clicked in a running browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-052",
+      "name": "/wrapped/player",
+      "route": "/wrapped/player",
+      "source": "apps/app/src/app/(dashboard)/wrapped/player/page.tsx",
+      "purpose": "Wrapped player.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/components/EmptyState; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 186 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/wrapped/player/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-053",
+      "name": "/wrapped/processing",
+      "route": "/wrapped/processing",
+      "source": "apps/app/src/app/(dashboard)/wrapped/processing/page.tsx",
+      "purpose": "Wrapped generation progress.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/lib/returnTo",
+      "functionality": "Source file is 95 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/wrapped/processing/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-054",
+      "name": "/wrapped/:id",
+      "route": "/wrapped/:id",
+      "source": "apps/app/src/app/(dashboard)/wrapped/[id]/page.tsx",
+      "purpose": "Resolve a legacy Wrapped link and redirect into its collection.",
+      "ui": "See source",
+      "data": "@/hooks/useData; @/lib/returnTo; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 55 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/(dashboard)/wrapped/[id]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-055",
+      "name": "/create-story/complete",
+      "route": "/create-story/complete",
+      "source": "apps/app/src/app/create-story/complete/page.tsx",
+      "purpose": "Import completion.",
+      "ui": "FETCH, STATE",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/ErrorState",
+      "functionality": "Source file is 117 lines. Flags: FETCH, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/create-story/complete/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-056",
+      "name": "/create-story",
+      "route": "/create-story",
+      "source": "apps/app/src/app/create-story/page.tsx",
+      "purpose": "Start a WhatsApp import / story creation wizard.",
+      "ui": "STATE",
+      "data": "@/contexts/RelationshipContext; @/hooks/useData; @/components/EmptyState; @/components/LoadingState",
+      "functionality": "Source file is 253 lines. Flags: STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/create-story/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-057",
+      "name": "/create-story/participants",
+      "route": "/create-story/participants",
+      "source": "apps/app/src/app/create-story/participants/page.tsx",
+      "purpose": "Confirm participant names before processing.",
+      "ui": "STATE",
+      "data": "@/hooks/useData; @/contexts/RelationshipContext; @memoryos/api-client; @/components/ParticipantIdentityCard",
+      "functionality": "Source file is 511 lines. Flags: STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/create-story/participants/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-058",
+      "name": "/create-story/processing",
+      "route": "/create-story/processing",
+      "source": "apps/app/src/app/create-story/processing/page.tsx",
+      "purpose": "Show import and analysis progress.",
+      "ui": "FETCH, STATE",
+      "data": "@/hooks/useData; @/components/LoadingState; @/components/EmptyState; @memoryos/api-client",
+      "functionality": "Source file is 570 lines. Flags: FETCH, STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/create-story/processing/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-059",
+      "name": "/invite/:token",
+      "route": "/invite/:token",
+      "source": "apps/app/src/app/invite/[token]/page.tsx",
+      "purpose": "Preview and accept a collection invite.",
+      "ui": "STATE",
+      "data": "@/hooks/useData; @memoryos/api-client; @clerk/nextjs; @/components/LoadingState",
+      "functionality": "Source file is 62 lines. Flags: STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/invite/[token]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-060",
+      "name": "/memories/review",
+      "route": "/memories/review",
+      "source": "apps/app/src/app/memories/review/page.tsx",
+      "purpose": "Review, keep, or hide memory candidates.",
+      "ui": "STATE",
+      "data": "@/hooks/useData; @/contexts/RelationshipContext; @/components/EmptyState; @/components/LoadingState",
+      "functionality": "Source file is 348 lines. Flags: STATE.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/memories/review/page.tsx",
+      "remaining": "See findings F-01 through F-08. Behavior was not exercised in a browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-061",
+      "name": "/onboarding",
+      "route": "/onboarding",
+      "source": "apps/app/src/app/onboarding/page.tsx",
+      "purpose": "First-run onboarding.",
+      "ui": "PLACEHOLDER, FETCH, STATE",
+      "data": "@memoryos/api-client; @/contexts/RelationshipContext",
+      "functionality": "Source file is 131 lines. Flags: PLACEHOLDER, FETCH, STATE.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/onboarding/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-062",
+      "name": "/",
+      "route": "/",
+      "source": "apps/app/src/app/page.tsx",
+      "purpose": "Send the signed-in app root to Home.",
+      "ui": "See source",
+      "data": "",
+      "functionality": "Source file is 5 lines. Flags: none.",
+      "status": "VERIFIED COMPLETE",
+      "evidence": "apps/app/src/app/page.tsx",
+      "remaining": "Static source review only. Not clicked in a running browser.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-063",
+      "name": "/share/:token",
+      "route": "/share/:token",
+      "source": "apps/app/src/app/share/[token]/page.tsx",
+      "purpose": "Public memory share page.",
+      "ui": "See source",
+      "data": "@/components/share/PublicShareScreen",
+      "functionality": "Source file is 6 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/share/[token]/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-064",
+      "name": "/welcome",
+      "route": "/welcome",
+      "source": "apps/app/src/app/welcome/page.tsx",
+      "purpose": "Welcome step.",
+      "ui": "See source",
+      "data": "@memoryos/api-client",
+      "functionality": "Source file is 56 lines. Flags: none.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/app/welcome/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-WEB-HOME",
+      "name": "Marketing home",
+      "route": "/",
+      "source": "apps/web/src/app/page.tsx",
+      "purpose": "Public marketing home.",
+      "ui": "See source",
+      "data": "apps/web/src/app/page.tsx",
+      "functionality": "Public marketing home.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/web/src/app/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-WEB-ABOUT",
+      "name": "About",
+      "route": "/about",
+      "source": "apps/web/src/app/about/page.tsx",
+      "purpose": "Marketing about page.",
+      "ui": "See source",
+      "data": "apps/web/src/app/about/page.tsx",
+      "functionality": "Marketing about page.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/web/src/app/about/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-WEB-FEATURES",
+      "name": "Features",
+      "route": "/features",
+      "source": "apps/web/src/app/features/page.tsx",
+      "purpose": "Marketing features page.",
+      "ui": "See source",
+      "data": "apps/web/src/app/features/page.tsx",
+      "functionality": "Marketing features page.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/web/src/app/features/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-WEB-HOW",
+      "name": "How it works",
+      "route": "/how-it-works",
+      "source": "apps/web/src/app/how-it-works/page.tsx",
+      "purpose": "Marketing how-it-works page.",
+      "ui": "See source",
+      "data": "apps/web/src/app/how-it-works/page.tsx",
+      "functionality": "Marketing how-it-works page.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/web/src/app/how-it-works/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-WEB-PRICING",
+      "name": "Pricing",
+      "route": "/pricing",
+      "source": "apps/web/src/app/pricing/page.tsx",
+      "purpose": "Marketing pricing page.",
+      "ui": "See source",
+      "data": "apps/web/src/app/pricing/page.tsx",
+      "functionality": "Marketing pricing page.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/web/src/app/pricing/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-WEB-PRIVACY",
+      "name": "Privacy policy",
+      "route": "/privacy",
+      "source": "apps/web/src/app/privacy/page.tsx",
+      "purpose": "Marketing privacy page.",
+      "ui": "See source",
+      "data": "apps/web/src/app/privacy/page.tsx",
+      "functionality": "Marketing privacy page.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/web/src/app/privacy/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-WEB-TERMS",
+      "name": "Terms",
+      "route": "/terms",
+      "source": "apps/web/src/app/terms/page.tsx",
+      "purpose": "Marketing terms page.",
+      "ui": "See source",
+      "data": "apps/web/src/app/terms/page.tsx",
+      "functionality": "Marketing terms page.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/web/src/app/terms/page.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-ADMIN",
+      "name": "Admin dashboard",
+      "route": "/",
+      "source": "apps/admin/src/app/page.tsx",
+      "purpose": "Placeholder admin shell. Renders static text only.",
+      "ui": "See source",
+      "data": "apps/admin/src/app/page.tsx",
+      "functionality": "Placeholder admin shell. Renders static text only.",
+      "status": "UI ONLY",
+      "evidence": "apps/admin/src/app/page.tsx",
+      "remaining": "No product behavior behind this surface.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-MOBILE",
+      "name": "Mobile app entry",
+      "route": "n/a",
+      "source": "apps/mobile/src/App.tsx",
+      "purpose": "Expo entry returns null. No screens implemented.",
+      "ui": "See source",
+      "data": "apps/mobile/src/App.tsx",
+      "functionality": "Expo entry returns null. No screens implemented.",
+      "status": "UI ONLY",
+      "evidence": "apps/mobile/src/App.tsx",
+      "remaining": "No product behavior behind this surface.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-CREATE-HUB",
+      "name": "Create hub",
+      "route": "modal on dashboard",
+      "source": "apps/app/src/components/CreateFlow.tsx",
+      "purpose": "Bottom-nav Create action opens a hub to add a collection or start an import.",
+      "ui": "See source",
+      "data": "apps/app/src/components/CreateFlow.tsx",
+      "functionality": "Bottom-nav Create action opens a hub to add a collection or start an import.",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/components/CreateFlow.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    },
+    {
+      "id": "SCR-COMPOSER",
+      "name": "Memory composer",
+      "route": "modal",
+      "source": "apps/app/src/components/memory/MemoryComposer.tsx",
+      "purpose": "Create and edit memory fields and persist through the API client.",
+      "ui": "See source",
+      "data": "apps/app/src/components/memory/MemoryComposer.tsx",
+      "functionality": "Create and edit memory fields and persist through the API client.",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/components/memory/MemoryComposer.tsx",
+      "remaining": "Runtime behavior was not exercised.",
+      "verification": "Static code review. Not runtime-verified."
+    }
+  ],
+  "entities": [
+    {
+      "id": "ENT-users",
+      "table": "users",
+      "purpose": "Application user mapped from Clerk.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-relationships",
+      "table": "relationships",
+      "purpose": "Collection. user1 is owner; user2 is optional partner.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-collection-members",
+      "table": "collection_members",
+      "purpose": "Membership and role for a collection.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-collection-invites",
+      "table": "collection_invites",
+      "purpose": "Invite tokens for a collection.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memories",
+      "table": "memories",
+      "purpose": "Saved memory, manual or kept from a candidate.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-media",
+      "table": "memory_media",
+      "purpose": "Media attached to a memory.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-messages",
+      "table": "memory_messages",
+      "purpose": "Links a memory to source chat messages.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-people",
+      "table": "memory_people",
+      "purpose": "People named on a memory.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-tags",
+      "table": "tags",
+      "purpose": "Normalized tag dictionary.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-tags",
+      "table": "memory_tags",
+      "purpose": "Memory-to-tag join.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-perspectives",
+      "table": "memory_perspectives",
+      "purpose": "A member perspective on a memory.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-questions",
+      "table": "memory_questions",
+      "purpose": "Reflection prompts on a memory.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-question-answers",
+      "table": "memory_question_answers",
+      "purpose": "Answers to reflection prompts.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-user-added-media",
+      "table": "user_added_media",
+      "purpose": "Media uploaded by a member onto a memory.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-shares",
+      "table": "memory_shares",
+      "purpose": "Tokenized share of selected memory fields.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-exports",
+      "table": "memory_exports",
+      "purpose": "Async memory export job.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-stories",
+      "table": "stories",
+      "purpose": "Generated or edited story, including drafts and versions.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-chapters",
+      "table": "chapters",
+      "purpose": "Ordered story chapters.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-story-contributions",
+      "table": "story_contributions",
+      "purpose": "Member additions to a story or chapter.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-chat-imports",
+      "table": "chat_imports",
+      "purpose": "WhatsApp TXT or ZIP import record.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-chat-participants",
+      "table": "chat_participants",
+      "purpose": "Parsed participant identity for an import.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-chat-messages",
+      "table": "chat_messages",
+      "purpose": "Parsed chat messages.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-chat-media",
+      "table": "chat_media",
+      "purpose": "Media extracted from a WhatsApp ZIP.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-memory-candidates",
+      "table": "memory_candidates",
+      "purpose": "AI or scored candidates awaiting keep or hide.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-candidate-chunk-cache",
+      "table": "candidate_chunk_cache",
+      "purpose": "Cached AI chunk output for an import.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-wrapped",
+      "table": "wrapped",
+      "purpose": "Wrapped recap for one import.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-wrapped-slides",
+      "table": "wrapped_slides",
+      "purpose": "Slides inside a Wrapped.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-processing-jobs",
+      "table": "processing_jobs",
+      "purpose": "Import processing job row.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-activity-events",
+      "table": "activity_events",
+      "purpose": "Collection activity log.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-notifications",
+      "table": "notifications",
+      "purpose": "In-app notifications.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-studio-themes",
+      "table": "studio_themes",
+      "purpose": "Studio theme records.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-studio-templates",
+      "table": "studio_templates",
+      "purpose": "Studio template records.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-studio-creations",
+      "table": "studio_creations",
+      "purpose": "A user Studio output.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-studio-jobs",
+      "table": "studio_generation_jobs",
+      "purpose": "Studio generation job.",
+      "status": "NEEDS VERIFICATION"
+    },
+    {
+      "id": "ENT-subscriptions",
+      "table": "subscriptions",
+      "purpose": "Subscription row. Billing routes do not read it.",
+      "status": "NEEDS VERIFICATION"
+    }
+  ],
+  "apis": [
+    {
+      "id": "API-001",
+      "method": "GET",
+      "path": "/api/assets/:id",
+      "source": "src/routes/assets.ts:40",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-002",
+      "method": "GET",
+      "path": "/api/avatars/*",
+      "source": "src/routes/assets.ts:45",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-003",
+      "method": "GET",
+      "path": "/api/collection-cover/*",
+      "source": "src/routes/assets.ts:56",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-004",
+      "method": "POST",
+      "path": "/api/auth/sync",
+      "source": "src/routes/auth.ts:7",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-005",
+      "method": "GET",
+      "path": "/api/billing/plans",
+      "source": "src/routes/billing.ts:4",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-006",
+      "method": "GET",
+      "path": "/api/billing/subscription",
+      "source": "src/routes/billing.ts:8",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-007",
+      "method": "GET",
+      "path": "/api/invites/:token",
+      "source": "src/routes/collaboration.ts:76",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-008",
+      "method": "POST",
+      "path": "/api/invites/:token/accept",
+      "source": "src/routes/collaboration.ts:81",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-009",
+      "method": "GET",
+      "path": "/api/home",
+      "source": "src/routes/collaboration.ts:87",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-010",
+      "method": "GET",
+      "path": "/api/collections",
+      "source": "src/routes/collaboration.ts:92",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-011",
+      "method": "GET",
+      "path": "/api/collections/:id/header",
+      "source": "src/routes/collaboration.ts:98",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-012",
+      "method": "GET",
+      "path": "/api/collections/:id",
+      "source": "src/routes/collaboration.ts:104",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-013",
+      "method": "GET",
+      "path": "/api/collections/:id/overview",
+      "source": "src/routes/collaboration.ts:110",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-014",
+      "method": "GET",
+      "path": "/api/collections/:id/settings",
+      "source": "src/routes/collaboration.ts:117",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-015",
+      "method": "PATCH",
+      "path": "/api/collections/:id/settings",
+      "source": "src/routes/collaboration.ts:124",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-016",
+      "method": "POST",
+      "path": "/api/collections/:id/cover",
+      "source": "src/routes/collaboration.ts:138",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-017",
+      "method": "GET",
+      "path": "/api/collections/:id/deletion-impact",
+      "source": "src/routes/collaboration.ts:168",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-018",
+      "method": "DELETE",
+      "path": "/api/collections/:id",
+      "source": "src/routes/collaboration.ts:179",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-019",
+      "method": "GET",
+      "path": "/api/collections/:id/members",
+      "source": "src/routes/collaboration.ts:193",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-020",
+      "method": "POST",
+      "path": "/api/collections/:id/invites",
+      "source": "src/routes/collaboration.ts:201",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-021",
+      "method": "GET",
+      "path": "/api/collections/:id/invites",
+      "source": "src/routes/collaboration.ts:208",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-022",
+      "method": "POST",
+      "path": "/api/collections/:id/invites/:inviteId/revoke",
+      "source": "src/routes/collaboration.ts:214",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-023",
+      "method": "POST",
+      "path": "/api/collections/:id/members/:memberUserId/remove",
+      "source": "src/routes/collaboration.ts:220",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-024",
+      "method": "DELETE",
+      "path": "/api/collections/:id/members/:memberUserId",
+      "source": "src/routes/collaboration.ts:227",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-025",
+      "method": "POST",
+      "path": "/api/collections/:id/leave",
+      "source": "src/routes/collaboration.ts:234",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-026",
+      "method": "GET",
+      "path": "/api/collections/:id/activity",
+      "source": "src/routes/collaboration.ts:241",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-027",
+      "method": "GET",
+      "path": "/api/collections/:id/timeline",
+      "source": "src/routes/collaboration.ts:248",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-028",
+      "method": "GET",
+      "path": "/api/collections/:id/on-this-day",
+      "source": "src/routes/collaboration.ts:256",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-029",
+      "method": "POST",
+      "path": "/api/collections/:id/memories",
+      "source": "src/routes/collaboration.ts:262",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-030",
+      "method": "GET",
+      "path": "/api/memories/:id/perspectives",
+      "source": "src/routes/collaboration.ts:298",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-031",
+      "method": "POST",
+      "path": "/api/memories/:id/perspectives",
+      "source": "src/routes/collaboration.ts:305",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-032",
+      "method": "GET",
+      "path": "/api/memories/:id/collaboration-media",
+      "source": "src/routes/collaboration.ts:314",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-033",
+      "method": "POST",
+      "path": "/api/memories/:id/media",
+      "source": "src/routes/collaboration.ts:320",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-034",
+      "method": "DELETE",
+      "path": "/api/memories/:id/media/:mediaId",
+      "source": "src/routes/collaboration.ts:356",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-035",
+      "method": "PATCH",
+      "path": "/api/memories/:id/media/:mediaId/cover",
+      "source": "src/routes/collaboration.ts:378",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-036",
+      "method": "GET",
+      "path": "/api/user-media/:mediaId",
+      "source": "src/routes/collaboration.ts:395",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-037",
+      "method": "GET",
+      "path": "/api/memories/:id/questions",
+      "source": "src/routes/collaboration.ts:421",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-038",
+      "method": "POST",
+      "path": "/api/memories/:id/questions/:questionId/answers",
+      "source": "src/routes/collaboration.ts:428",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-039",
+      "method": "GET",
+      "path": "/api/stories/:id/perspectives",
+      "source": "src/routes/collaboration.ts:436",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-040",
+      "method": "GET",
+      "path": "/api/stories/:id/media",
+      "source": "src/routes/collaboration.ts:450",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-041",
+      "method": "GET",
+      "path": "/api/stories/:storyId/contributions",
+      "source": "src/routes/collaboration.ts:476",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-042",
+      "method": "POST",
+      "path": "/api/stories/:storyId/chapters/:chapterId/contributions",
+      "source": "src/routes/collaboration.ts:484",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-043",
+      "method": "POST",
+      "path": "/api/stories/:storyId/chapters/:chapterId/contributions/media",
+      "source": "src/routes/collaboration.ts:501",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-044",
+      "method": "PATCH",
+      "path": "/api/story-contributions/:id",
+      "source": "src/routes/collaboration.ts:527",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-045",
+      "method": "DELETE",
+      "path": "/api/story-contributions/:id",
+      "source": "src/routes/collaboration.ts:539",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-046",
+      "method": "POST",
+      "path": "/api/story-contributions/:id/moderate",
+      "source": "src/routes/collaboration.ts:546",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-047",
+      "method": "GET",
+      "path": "/api/story-media/:id",
+      "source": "src/routes/collaboration.ts:558",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-048",
+      "method": "GET",
+      "path": "/api/notifications",
+      "source": "src/routes/collaboration.ts:568",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-049",
+      "method": "POST",
+      "path": "/api/notifications/:id/read",
+      "source": "src/routes/collaboration.ts:581",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-050",
+      "method": "POST",
+      "path": "/api/notifications/read-all",
+      "source": "src/routes/collaboration.ts:587",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-051",
+      "method": "GET",
+      "path": "/api/me/collections",
+      "source": "src/routes/collaboration.ts:592",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-052",
+      "method": "GET",
+      "path": "/",
+      "source": "src/routes/health.ts:6",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-053",
+      "method": "GET",
+      "path": "/api/health",
+      "source": "src/routes/health.ts:10",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-054",
+      "method": "GET",
+      "path": "/api/media/chat/:id",
+      "source": "src/routes/media.ts:20",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-055",
+      "method": "GET",
+      "path": "/api/memories/collections",
+      "source": "src/routes/memories.ts:67",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-056",
+      "method": "GET",
+      "path": "/api/memories/collections/:id",
+      "source": "src/routes/memories.ts:148",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-057",
+      "method": "GET",
+      "path": "/api/memories/:id/related-messages",
+      "source": "src/routes/memories.ts:191",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-058",
+      "method": "PATCH",
+      "path": "/api/memories/:id",
+      "source": "src/routes/memories.ts:199",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-059",
+      "method": "GET",
+      "path": "/api/memories",
+      "source": "src/routes/memories.ts:243",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-060",
+      "method": "GET",
+      "path": "/api/relationships/:id/memories",
+      "source": "src/routes/memories.ts:291",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-061",
+      "method": "GET",
+      "path": "/api/memories/:id",
+      "source": "src/routes/memories.ts:317",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-062",
+      "method": "POST",
+      "path": "/api/relationships/:id/memories",
+      "source": "src/routes/memories.ts:404",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-063",
+      "method": "PUT",
+      "path": "/api/memories/:id",
+      "source": "src/routes/memories.ts:459",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-064",
+      "method": "DELETE",
+      "path": "/api/memories/:id",
+      "source": "src/routes/memories.ts:503",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-065",
+      "method": "GET",
+      "path": "/api/memories/:id/evidence",
+      "source": "src/routes/memories.ts:528",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-066",
+      "method": "GET",
+      "path": "/api/memories/:id/evidence/messages",
+      "source": "src/routes/memoryDetail.ts:31",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-067",
+      "method": "GET",
+      "path": "/api/memories/:id/media",
+      "source": "src/routes/memoryDetail.ts:37",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-068",
+      "method": "GET",
+      "path": "/api/memories/:id/related",
+      "source": "src/routes/memoryDetail.ts:43",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-069",
+      "method": "GET",
+      "path": "/api/memories/:id/people",
+      "source": "src/routes/memoryDetail.ts:49",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-070",
+      "method": "GET",
+      "path": "/api/memories/:id/ai-understanding",
+      "source": "src/routes/memoryDetail.ts:55",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-071",
+      "method": "POST",
+      "path": "/api/memories/:id/ai-analysis",
+      "source": "src/routes/memoryDetail.ts:61",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-072",
+      "method": "GET",
+      "path": "/api/memories/:id/insights",
+      "source": "src/routes/memoryDetail.ts:67",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-073",
+      "method": "POST",
+      "path": "/api/memories/:id/share-preview",
+      "source": "src/routes/memoryDetail.ts:73",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-074",
+      "method": "POST",
+      "path": "/api/memories/:id/share",
+      "source": "src/routes/memoryDetail.ts:79",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-075",
+      "method": "GET",
+      "path": "/api/memories/:id/shares/:shareId",
+      "source": "src/routes/memoryDetail.ts:86",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-076",
+      "method": "POST",
+      "path": "/api/memories/:id/shares/:shareId/revoke",
+      "source": "src/routes/memoryDetail.ts:93",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-077",
+      "method": "GET",
+      "path": "/api/shares/:token",
+      "source": "src/routes/memoryDetail.ts:100",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-078",
+      "method": "GET",
+      "path": "/api/shares/:token/hero",
+      "source": "src/routes/memoryDetail.ts:105",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-079",
+      "method": "GET",
+      "path": "/api/exports/entitlements",
+      "source": "src/routes/memoryDetail.ts:117",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-080",
+      "method": "POST",
+      "path": "/api/memories/:id/exports",
+      "source": "src/routes/memoryDetail.ts:122",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-081",
+      "method": "GET",
+      "path": "/api/exports/:jobId",
+      "source": "src/routes/memoryDetail.ts:129",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-082",
+      "method": "GET",
+      "path": "/api/exports/:jobId/file",
+      "source": "src/routes/memoryDetail.ts:136",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-083",
+      "method": "GET",
+      "path": "/api/relationships",
+      "source": "src/routes/relationships.ts:10",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-084",
+      "method": "POST",
+      "path": "/api/relationships",
+      "source": "src/routes/relationships.ts:20",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-085",
+      "method": "GET",
+      "path": "/api/relationships/:id",
+      "source": "src/routes/relationships.ts:61",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-086",
+      "method": "GET",
+      "path": "/api/studio/templates",
+      "source": "src/routes/studio.ts:116",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-087",
+      "method": "GET",
+      "path": "/api/studio/templates/:id",
+      "source": "src/routes/studio.ts:188",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-088",
+      "method": "GET",
+      "path": "/api/studio/themes",
+      "source": "src/routes/studio.ts:199",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-089",
+      "method": "GET",
+      "path": "/api/studio/themes/:id",
+      "source": "src/routes/studio.ts:207",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-090",
+      "method": "GET",
+      "path": "/api/studio/categories",
+      "source": "src/routes/studio.ts:218",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-091",
+      "method": "GET",
+      "path": "/api/studio/output/*",
+      "source": "src/routes/studio.ts:227",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-092",
+      "method": "GET",
+      "path": "/api/studio/creations",
+      "source": "src/routes/studio.ts:257",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-093",
+      "method": "GET",
+      "path": "/api/studio/creations/:id",
+      "source": "src/routes/studio.ts:291",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-094",
+      "method": "POST",
+      "path": "/api/studio/generate",
+      "source": "src/routes/studio.ts:311",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-095",
+      "method": "GET",
+      "path": "/api/studio/preview",
+      "source": "src/routes/studio.ts:468",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-096",
+      "method": "GET",
+      "path": "/api/studio/jobs/:id",
+      "source": "src/routes/studio.ts:544",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-097",
+      "method": "DELETE",
+      "path": "/api/studio/creations/:id",
+      "source": "src/routes/studio.ts:567",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-098",
+      "method": "GET",
+      "path": "/api/me",
+      "source": "src/routes/users.ts:19",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-099",
+      "method": "PATCH",
+      "path": "/api/me",
+      "source": "src/routes/users.ts:51",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-100",
+      "method": "POST",
+      "path": "/api/me/avatar",
+      "source": "src/routes/users.ts:76",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-101",
+      "method": "GET",
+      "path": "/api/me/deletion-impact",
+      "source": "src/routes/users.ts:114",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-102",
+      "method": "DELETE",
+      "path": "/api/me",
+      "source": "src/routes/users.ts:125",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-103",
+      "method": "POST",
+      "path": "/api/imports",
+      "source": "src/services/import.ts:409",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-104",
+      "method": "GET",
+      "path": "/api/imports/:id",
+      "source": "src/services/import.ts:504",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-105",
+      "method": "GET",
+      "path": "/api/imports/:id/status",
+      "source": "src/services/import.ts:520",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-106",
+      "method": "POST",
+      "path": "/api/imports/:id/retry-analysis",
+      "source": "src/services/import.ts:542",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-107",
+      "method": "GET",
+      "path": "/api/imports/:id/participants",
+      "source": "src/services/import.ts:582",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-108",
+      "method": "PATCH",
+      "path": "/api/imports/:id/participants/:participantId",
+      "source": "src/services/import.ts:599",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-109",
+      "method": "POST",
+      "path": "/api/imports/:id/refresh-names",
+      "source": "src/services/import.ts:660",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-110",
+      "method": "GET",
+      "path": "/api/memory-candidates",
+      "source": "src/services/memoryCandidates.ts:50",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-111",
+      "method": "GET",
+      "path": "/api/memory-candidates/:id",
+      "source": "src/services/memoryCandidates.ts:81",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-112",
+      "method": "POST",
+      "path": "/api/memory-candidates/:id/keep",
+      "source": "src/services/memoryCandidates.ts:89",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-113",
+      "method": "POST",
+      "path": "/api/memory-candidates/:id/hide",
+      "source": "src/services/memoryCandidates.ts:226",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-114",
+      "method": "POST",
+      "path": "/api/memory-candidates/keep-all",
+      "source": "src/services/memoryCandidates.ts:248",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-115",
+      "method": "DELETE",
+      "path": "/api/memory-candidates/:id",
+      "source": "src/services/memoryCandidates.ts:397",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-116",
+      "method": "GET",
+      "path": "/api/stories",
+      "source": "src/services/story.ts:38",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-117",
+      "method": "GET",
+      "path": "/api/stories/:id",
+      "source": "src/services/story.ts:75",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-118",
+      "method": "GET",
+      "path": "/api/stories/:id/chapters",
+      "source": "src/services/story.ts:91",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-119",
+      "method": "GET",
+      "path": "/api/stories/:id/memories",
+      "source": "src/services/story.ts:112",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-120",
+      "method": "POST",
+      "path": "/api/stories/generate",
+      "source": "src/services/story.ts:158",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-121",
+      "method": "GET",
+      "path": "/api/stories/:id/editor",
+      "source": "src/services/storyEditor.ts:451",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-122",
+      "method": "POST",
+      "path": "/api/stories/:id/draft",
+      "source": "src/services/storyEditor.ts:457",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-123",
+      "method": "PATCH",
+      "path": "/api/stories/:id",
+      "source": "src/services/storyEditor.ts:464",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-124",
+      "method": "POST",
+      "path": "/api/stories/:id/chapters",
+      "source": "src/services/storyEditor.ts:519",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-125",
+      "method": "PATCH",
+      "path": "/api/stories/:id/chapters/:chapterId",
+      "source": "src/services/storyEditor.ts:542",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-126",
+      "method": "DELETE",
+      "path": "/api/stories/:id/chapters/:chapterId",
+      "source": "src/services/storyEditor.ts:587",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-127",
+      "method": "POST",
+      "path": "/api/stories/:id/chapters/:chapterId/duplicate",
+      "source": "src/services/storyEditor.ts:603",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-128",
+      "method": "POST",
+      "path": "/api/stories/:id/chapters/reorder",
+      "source": "src/services/storyEditor.ts:620",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-129",
+      "method": "POST",
+      "path": "/api/stories/:id/chapters/:chapterId/assist",
+      "source": "src/services/storyEditor.ts:639",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-130",
+      "method": "POST",
+      "path": "/api/stories/:id/regenerate",
+      "source": "src/services/storyEditor.ts:703",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-131",
+      "method": "POST",
+      "path": "/api/stories/:id/publish",
+      "source": "src/services/storyEditor.ts:730",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-132",
+      "method": "POST",
+      "path": "/api/stories/:id/discard",
+      "source": "src/services/storyEditor.ts:748",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-133",
+      "method": "POST",
+      "path": "/api/stories/:id/restore",
+      "source": "src/services/storyEditor.ts:760",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-134",
+      "method": "POST",
+      "path": "/api/stories/:id/unarchive",
+      "source": "src/services/storyEditor.ts:777",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-135",
+      "method": "POST",
+      "path": "/api/stories/:id/archive",
+      "source": "src/services/storyEditor.ts:794",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-136",
+      "method": "DELETE",
+      "path": "/api/stories/:id",
+      "source": "src/services/storyEditor.ts:808",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-137",
+      "method": "GET",
+      "path": "/api/stories/:id/memory-picker",
+      "source": "src/services/storyEditor.ts:818",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-138",
+      "method": "POST",
+      "path": "/api/stories/:id/cover",
+      "source": "src/services/storyEditor.ts:890",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-139",
+      "method": "GET",
+      "path": "/api/stories/:id/cover",
+      "source": "src/services/storyEditor.ts:918",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-140",
+      "method": "GET",
+      "path": "/api/wrapped/latest",
+      "source": "src/services/wrapped.ts:508",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-141",
+      "method": "POST",
+      "path": "/api/wrapped/generate",
+      "source": "src/services/wrapped.ts:548",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-142",
+      "method": "GET",
+      "path": "/api/wrapped",
+      "source": "src/services/wrapped.ts:709",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-143",
+      "method": "GET",
+      "path": "/api/wrapped/collections",
+      "source": "src/services/wrapped.ts:774",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-144",
+      "method": "GET",
+      "path": "/api/wrapped/:id",
+      "source": "src/services/wrapped.ts:826",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-145",
+      "method": "DELETE",
+      "path": "/api/wrapped/:id",
+      "source": "src/services/wrapped.ts:843",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-146",
+      "method": "GET",
+      "path": "/api/wrapped/:id/download",
+      "source": "src/services/wrapped.ts:861",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-147",
+      "method": "GET",
+      "path": "/api/wrapped/:id/slides",
+      "source": "src/services/wrapped.ts:889",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    },
+    {
+      "id": "API-148",
+      "method": "POST",
+      "path": "/api/webhooks/clerk",
+      "source": "src/webhooks/clerk.ts:9",
+      "auth": "See app.ts public-route list. Default is Clerk auth middleware."
+    }
+  ],
+  "settings": [
+    {
+      "id": "SET-theme",
+      "name": "Appearance theme",
+      "stored": "users.preferences.theme",
+      "status": "PARTIAL",
+      "note": "Stored. No app code applies it to the document."
+    },
+    {
+      "id": "SET-date-format",
+      "name": "Date format",
+      "stored": "users.preferences.dateFormat",
+      "status": "NEEDS VERIFICATION",
+      "note": "Stored. Call sites outside settings were not found in the API."
+    },
+    {
+      "id": "SET-email-digest",
+      "name": "Weekly email digest",
+      "stored": "users.preferences.emailWeeklyDigest",
+      "status": "PARTIAL",
+      "note": "Stored. No sender reads it."
+    },
+    {
+      "id": "SET-email-activity",
+      "name": "Email activity",
+      "stored": "users.preferences.emailActivity",
+      "status": "PARTIAL",
+      "note": "Stored. No sender reads it."
+    },
+    {
+      "id": "SET-inapp",
+      "name": "In-app notification toggle",
+      "stored": "users.preferences.inAppNotifications",
+      "status": "PARTIAL",
+      "note": "Stored. Notification inserts do not read it."
+    },
+    {
+      "id": "SET-default-collection",
+      "name": "Default collection",
+      "stored": "users.preferences.defaultCollectionId",
+      "status": "NEEDS VERIFICATION",
+      "note": "Stored. Enforcement in create flows was not found."
+    },
+    {
+      "id": "SET-default-visibility",
+      "name": "Default memory visibility",
+      "stored": "users.preferences.defaultMemoryVisibility",
+      "status": "PARTIAL",
+      "note": "Stored. Composer initializes to SHARED. API does not read the preference."
+    },
+    {
+      "id": "SET-default-permission",
+      "name": "Default member permission",
+      "stored": "users.preferences.defaultMemberPermission",
+      "status": "PARTIAL",
+      "note": "Stored as CONTRIBUTOR/VIEWER/ADMIN. Member roles in the database are OWNER/MEMBER."
+    },
+    {
+      "id": "SET-default-sharing",
+      "name": "Default sharing",
+      "stored": "users.preferences.defaultSharing",
+      "status": "PARTIAL",
+      "note": "Stored. Invite creation does not read it."
+    },
+    {
+      "id": "SET-ai-tone",
+      "name": "AI tone",
+      "stored": "users.preferences.aiTone",
+      "status": "PARTIAL",
+      "note": "Stored. Story, Wrapped, and candidate prompts do not read it."
+    },
+    {
+      "id": "SET-auto-suggest",
+      "name": "Auto-suggest memories",
+      "stored": "users.preferences.autoSuggestMemories",
+      "status": "PARTIAL",
+      "note": "Stored. Import pipeline does not read it."
+    },
+    {
+      "id": "SET-profile",
+      "name": "Name, bio, avatar",
+      "stored": "users.name, users.bio, users.avatarUrl",
+      "status": "NEEDS VERIFICATION",
+      "note": "PATCH /api/me and POST /api/me/avatar exist. Not runtime-tested."
+    },
+    {
+      "id": "SET-coll-visibility",
+      "name": "Collection default visibility",
+      "stored": "relationships.settings.defaultVisibility",
+      "status": "PARTIAL",
+      "note": "Persisted by owner. Not applied when candidates are kept; kept memories are inserted as PRIVATE."
+    },
+    {
+      "id": "SET-coll-invites",
+      "name": "Allow member invites",
+      "stored": "relationships.settings.allowMemberInvites",
+      "status": "PARTIAL",
+      "note": "Persisted. canInvite() allows only ACTIVE owners."
+    },
+    {
+      "id": "SET-coll-contributions",
+      "name": "Allow member story contributions",
+      "stored": "relationships.settings.allowMemberStoryContributions",
+      "status": "NEEDS VERIFICATION",
+      "note": "Read by story editor access. Runtime not exercised."
+    },
+    {
+      "id": "SET-coll-media",
+      "name": "Allow member media uploads",
+      "stored": "relationships.settings.allowMemberMediaUploads",
+      "status": "PARTIAL",
+      "note": "Present on the schema default. No API reference found."
+    },
+    {
+      "id": "SET-coll-tone",
+      "name": "Collection AI tone override",
+      "stored": "relationships.settings.aiDirectives.toneOverride",
+      "status": "PARTIAL",
+      "note": "Persisted from collection settings. Generation code does not read it."
+    },
+    {
+      "id": "SET-coll-rules",
+      "name": "Custom prompt rules",
+      "stored": "relationships.settings.aiDirectives.customPromptRules",
+      "status": "PARTIAL",
+      "note": "Schema allows them. No editor or generation reader found."
+    },
+    {
+      "id": "SET-delete-account",
+      "name": "Account deletion confirmation",
+      "stored": "DELETE /api/me",
+      "status": "NEEDS VERIFICATION",
+      "note": "Requires the literal confirmation DELETE. Not executed in this audit."
+    },
+    {
+      "id": "SET-export-data",
+      "name": "Export my data",
+      "stored": "none",
+      "status": "UI ONLY",
+      "note": "Storage settings renders a disabled coming-soon control."
+    }
+  ],
+  "editFlows": [
+    {
+      "id": "EDT-memory-composer",
+      "name": "Memory create and edit",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/components/memory/MemoryComposer.tsx"
+    },
+    {
+      "id": "EDT-memory-favorite",
+      "name": "Favorite toggle",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/hooks/useData.ts useUpdateMemoryFavorite"
+    },
+    {
+      "id": "EDT-memory-delete",
+      "name": "Delete memory",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "DELETE /api/memories/:id"
+    },
+    {
+      "id": "EDT-memory-share",
+      "name": "Create and revoke memory share",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "services/api/src/services/memoryShare.ts"
+    },
+    {
+      "id": "EDT-memory-export",
+      "name": "Memory image export",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "services/api/src/services/memoryExport.ts"
+    },
+    {
+      "id": "EDT-perspective",
+      "name": "Add your side",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "POST /api/memories/:id/perspectives"
+    },
+    {
+      "id": "EDT-story-editor",
+      "name": "Story draft editor",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "apps/app/src/components/story/StoryEditor.tsx"
+    },
+    {
+      "id": "EDT-story-publish",
+      "name": "Publish, discard, archive, restore, delete story",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "services/api/src/services/storyEditor.ts"
+    },
+    {
+      "id": "EDT-candidate-review",
+      "name": "Keep, hide, keep-all, delete candidate",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "services/api/src/services/memoryCandidates.ts"
+    },
+    {
+      "id": "EDT-participants",
+      "name": "Rename import participants",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "PATCH /api/imports/:id/participants/:participantId"
+    },
+    {
+      "id": "EDT-profile",
+      "name": "Profile and avatar",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "PATCH /api/me, POST /api/me/avatar"
+    },
+    {
+      "id": "EDT-user-prefs",
+      "name": "User preference toggles",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/settings"
+    },
+    {
+      "id": "EDT-collection-settings",
+      "name": "Collection settings",
+      "status": "PARTIAL",
+      "evidence": "apps/app/src/app/(dashboard)/collection/[id]/settings/page.tsx"
+    },
+    {
+      "id": "EDT-invite",
+      "name": "Create, revoke, accept invite",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "services/api/src/routes/collaboration.ts"
+    },
+    {
+      "id": "EDT-members",
+      "name": "Remove member, leave collection",
+      "status": "PARTIAL",
+      "evidence": "Role change button is disabled and labeled coming soon."
+    },
+    {
+      "id": "EDT-delete-account",
+      "name": "Delete account",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "services/api/src/services/accountDeletion.ts"
+    },
+    {
+      "id": "EDT-delete-collection",
+      "name": "Delete collection",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "services/api/src/services/collectionDeletion.ts"
+    },
+    {
+      "id": "EDT-studio-generate",
+      "name": "Generate Studio creation",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "POST /api/studio/generate"
+    },
+    {
+      "id": "EDT-wrapped",
+      "name": "Generate and delete Wrapped",
+      "status": "NEEDS VERIFICATION",
+      "evidence": "services/api/src/services/wrapped.ts"
+    }
+  ],
+  "ai": [
+    {
+      "id": "AI-gemini",
+      "provider": "gemini",
+      "defaultModel": "gemini-3.5-flash",
+      "envModel": "GEMINI_MODEL",
+      "status": "PARTIAL",
+      "note": "Implemented in services/ai/src/providers/gemini.ts. Used when AI_PROVIDER is unset or gemini."
+    },
+    {
+      "id": "AI-openai",
+      "provider": "openai",
+      "defaultModel": "gpt-4o-mini",
+      "envModel": "OPENAI_MODEL",
+      "status": "UI ONLY",
+      "note": "Constructor exists. Every generate method throws NOT_IMPLEMENTED."
+    },
+    {
+      "id": "AI-anthropic",
+      "provider": "anthropic",
+      "defaultModel": "claude-3-5-haiku-20241022",
+      "envModel": "ANTHROPIC_MODEL",
+      "status": "UI ONLY",
+      "note": "Constructor exists. Every generate method throws NOT_IMPLEMENTED."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "High",
+      "title": "Import creation does not check collection access",
+      "status": "Confirmed in source",
+      "evidence": "services/api/src/services/import.ts:350 defines verifyRelationshipOwnership and services/api/src/services/import.ts:409 inserts chat_imports using the client-supplied relationshipId without calling it.",
+      "impact": "Any authenticated user who knows a collection id can attach a WhatsApp import to that collection.",
+      "fix": "Call assertCollectionAccess before insert, and reject non-members.",
+      "test": "Authenticated user A posts /api/imports with user B collection id and receives 403."
+    },
+    {
+      "id": "F-02",
+      "severity": "High",
+      "title": "Unauthenticated avatar retrieval does not block path traversal",
+      "status": "Confirmed in source. Exploit not attempted.",
+      "evidence": "services/api/src/app.ts:38 treats GET /api/avatars/ as public. services/api/src/routes/assets.ts:45 retrieves the key with no \"..\" rejection. packages/storage/src/local.ts:36 joins the key onto the storage root.",
+      "impact": "With the default local storage provider, a crafted avatar URL can escape the storage directory if the process can read the target path.",
+      "fix": "Require the key to stay inside the avatar prefix after path.resolve, and do not serve it anonymously unless the object is intentionally public.",
+      "test": "GET /api/avatars/avatars%2F..%2F..%2F outside the root returns 400 and does not read a file outside storage."
+    },
+    {
+      "id": "F-03",
+      "severity": "High",
+      "title": "Import jobs live only in process memory",
+      "status": "Confirmed in source",
+      "evidence": "packages/job-queue/src/local.ts keeps the queue in an array. services/api/src/services/import.ts:33 constructs one LocalJobQueue inside the API process.",
+      "impact": "An API restart drops queued or in-flight import work. The processing_jobs row can remain QUEUED with no worker to resume it.",
+      "fix": "Persist the queue and recover QUEUED jobs on startup.",
+      "test": "Enqueue an import, restart the API, and confirm the job still completes or is explicitly failed."
+    },
+    {
+      "id": "F-04",
+      "severity": "Medium",
+      "title": "Privacy and AI preferences are stored and not applied",
+      "status": "Confirmed by search of services/api/src",
+      "evidence": "User preference fields are defined in database/src/schema/users.ts:4. A search of services/api/src found no reads of aiTone, autoSuggestMemories, defaultMemoryVisibility, emailWeeklyDigest, or inAppNotifications. MemoryComposer initializes visibility to SHARED.",
+      "impact": "A user can save Private by default, turn off suggestions, or pick an AI tone, and the import, memory create, notification, and generation paths continue with their own defaults.",
+      "fix": "Read the stored preference at each enforcement point, or remove the control until it is enforced.",
+      "test": "Set default visibility to PRIVATE, create a memory without sending visibility, and confirm the row is PRIVATE."
+    },
+    {
+      "id": "F-05",
+      "severity": "Medium",
+      "title": "Collection invite and AI settings are saved without matching enforcement",
+      "status": "Confirmed in source",
+      "evidence": "allowMemberInvites is written from the collection settings page. services/api/src/services/collaborationRules.ts:34 allows invites only for ACTIVE owners and does not read the setting. toneOverride is saved and is not read by storyGeneration.ts.",
+      "impact": "Owners can believe members may invite or that a tone override changes stories. Neither effect is implemented.",
+      "fix": "Enforce the saved setting or mark the control as not yet applied.",
+      "test": "Toggle allow member invites off and confirm the API still matches the intended rule. Generate a story after a tone override and confirm the prompt contains it."
+    },
+    {
+      "id": "F-06",
+      "severity": "Medium",
+      "title": "ZIP imports are fully buffered and have no expansion ceiling",
+      "status": "Confirmed in source. Not exploit-tested.",
+      "evidence": "services/api/src/plugins/multipart.ts limits uploads to 50 MB. services/whatsapp/src/zip.ts reads every supported entry into memory. No uncompressed-size or entry-count cap was found.",
+      "impact": "A compressed archive near the upload limit can expand into a much larger set of buffers during import.",
+      "fix": "Cap entry count, per-file size, and total uncompressed bytes, and reject archives that exceed them.",
+      "test": "A ZIP with many tiny files or a high compression ratio is rejected before buffers exceed the cap."
+    },
+    {
+      "id": "F-07",
+      "severity": "Medium",
+      "title": "No rate limiting on authenticated or public API routes",
+      "status": "Confirmed by absence in services/api/src",
+      "evidence": "app.ts registers CORS, multipart, helmet, and auth. No rate-limit plugin or middleware was found.",
+      "impact": "Import, AI generation, share-token guessing, and public media routes can be called without an application-level throttle.",
+      "fix": "Add per-user and per-IP limits on import, generation, auth, and public token routes.",
+      "test": "Burst requests over the limit receive 429."
+    },
+    {
+      "id": "F-08",
+      "severity": "Medium",
+      "title": "Studio output can be served without a matching creation ownership row",
+      "status": "Confirmed in source. Not exploit-tested.",
+      "evidence": "services/api/src/routes/studio.ts:227 requires Clerk auth, then serves the file when no studio_creations row matches. A mismatch only returns 403 when a row exists and belongs to someone else.",
+      "impact": "Any signed-in user who can guess or obtain a storage key can download that Studio file.",
+      "fix": "Deny the request when the creation row is missing or belongs to another user.",
+      "test": "User A requests a key with no creation row and receives 404."
+    },
+    {
+      "id": "F-09",
+      "severity": "Low",
+      "title": "Public collection-cover route is unauthenticated",
+      "status": "Confirmed in source",
+      "evidence": "services/api/src/app.ts:35 allows unauthenticated GET /api/collection-cover/. The handler rejects keys containing \"..\".",
+      "impact": "Anyone with a cover key can fetch the image. Path traversal is blocked for this route, unlike avatars.",
+      "fix": "Decide whether covers are public. If not, require collection access.",
+      "test": "An anonymous request for another user cover either succeeds by product decision or returns 401."
+    },
+    {
+      "id": "F-10",
+      "severity": "Low",
+      "title": "Billing and alternate AI providers are stubs",
+      "status": "Confirmed in source",
+      "evidence": "services/api/src/routes/billing.ts returns an empty plan list and a hardcoded FREE subscription. OpenAI and Anthropic provider methods throw NOT_IMPLEMENTED. Default provider is Gemini.",
+      "impact": "Plan gates in packages/billing are not applied to Studio, Wrapped, or imports. Selecting OpenAI or Anthropic fails at generation time.",
+      "fix": "Keep Gemini as the only selectable provider until the others are implemented. Do not advertise paid entitlements from the stub.",
+      "test": "AI_PROVIDER=openai returns a controlled error before calling a vendor."
+    },
+    {
+      "id": "F-11",
+      "severity": "Medium",
+      "title": "Database migrations on disk and the Drizzle journal diverge",
+      "status": "Confirmed by comparing files and journal",
+      "evidence": "database/src/migrations contains SQL through 0024, including two 0003 files. database/src/migrations/meta/_journal.json omits 0004, 0008, 0009, 0011, 0012, 0015, 0017, 0018, 0019, and 0020. run-pending-migrations.ts applies only a hardcoded subset and is not idempotent.",
+      "impact": "A fresh database migrated only by Drizzle can miss tables and columns the API expects. Re-running the custom script can fail on existing objects.",
+      "fix": "Make one ordered, idempotent migration path and record every applied file.",
+      "test": "Migrate an empty database and compare its tables to the Drizzle schema."
+    },
+    {
+      "id": "F-12",
+      "severity": "Low",
+      "title": "Privacy settings copy states controls the code does not show",
+      "status": "Confirmed in UI copy. Infrastructure encryption was not verified.",
+      "evidence": "apps/app/src/app/(dashboard)/settings/privacy/page.tsx claims zero ad tracking and encryption at rest and TLS 1.3. Local storage is the default provider and no encryption-at-rest implementation was found in packages/storage.",
+      "impact": "The settings screen can overstate protection.",
+      "fix": "Describe the protections that the deployment actually provides.",
+      "test": "Copy review against the configured storage and transport."
+    },
+    {
+      "id": "F-13",
+      "severity": "Informational",
+      "title": "No row-level security policies in migrations",
+      "status": "Confirmed by search",
+      "evidence": "No CREATE POLICY or ENABLE ROW LEVEL SECURITY statements were found under database/src/migrations. Authorization is application-side.",
+      "impact": "A query that forgets an access check can read another user row. The database will not stop it.",
+      "fix": "Keep application checks, and add RLS if the database is reachable with a user-scoped role.",
+      "test": "A second database role cannot select another user memories."
+    },
+    {
+      "id": "F-14",
+      "severity": "Low",
+      "title": "Studio renderer tests fail",
+      "status": "Confirmed by test run on 2026-10-12",
+      "evidence": "packages/studio-engine vitest: 2 failed, 8 passed. Expected SVG not to contain \"Your Photo\"; unsupported template threw \"template is not defined\" instead of \"No renderer found for template\".",
+      "impact": "The renderer contract and the tests disagree. Studio output quality is not protected by a green suite.",
+      "fix": "Align the renderer and the test with the intended empty-field and unknown-template behavior.",
+      "test": "pnpm exec vitest run in packages/studio-engine passes."
+    },
+    {
+      "id": "F-15",
+      "severity": "Informational",
+      "title": "Admin, mobile, search, notifications, and media packages are scaffolds",
+      "status": "Confirmed in source",
+      "evidence": "apps/admin/src/app/page.tsx and apps/mobile/src/App.tsx are placeholders. services/search, services/notifications, and services/media document mock behavior and are not the paths the API uses for product data.",
+      "impact": "README descriptions of those services are ahead of the running product.",
+      "fix": "Treat them as not shipped until they are wired to the API.",
+      "test": "No product test should depend on them."
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "P0-01",
+      "priority": "P0",
+      "kind": "Fix",
+      "title": "Authorize imports",
+      "dependsOn": "F-01",
+      "acceptance": "Import POST rejects a collection the caller cannot access."
+    },
+    {
+      "id": "P0-02",
+      "priority": "P0",
+      "kind": "Fix",
+      "title": "Close avatar path traversal",
+      "dependsOn": "F-02",
+      "acceptance": "Public avatar reads cannot escape the storage root."
+    },
+    {
+      "id": "P0-03",
+      "priority": "P0",
+      "kind": "Fix",
+      "title": "Make import jobs recoverable",
+      "dependsOn": "F-03",
+      "acceptance": "Restarting the API does not silently drop QUEUED imports."
+    },
+    {
+      "id": "P1-01",
+      "priority": "P1",
+      "kind": "Fix",
+      "title": "Enforce or remove stored privacy and AI preferences",
+      "dependsOn": "F-04",
+      "acceptance": "Each visible preference either changes behavior or is not presented as active."
+    },
+    {
+      "id": "P1-02",
+      "priority": "P1",
+      "kind": "Fix",
+      "title": "Enforce collection invite and tone settings",
+      "dependsOn": "F-05",
+      "acceptance": "Saved collection settings match API behavior."
+    },
+    {
+      "id": "P1-03",
+      "priority": "P1",
+      "kind": "Fix",
+      "title": "Cap ZIP expansion",
+      "dependsOn": "F-06",
+      "acceptance": "Imports reject archives over a documented size and entry budget."
+    },
+    {
+      "id": "P1-04",
+      "priority": "P1",
+      "kind": "Fix",
+      "title": "Require Studio file ownership",
+      "dependsOn": "F-08",
+      "acceptance": "Studio output is denied without an owned creation row."
+    },
+    {
+      "id": "P1-05",
+      "priority": "P1",
+      "kind": "Investigate",
+      "title": "Reconcile migrations",
+      "dependsOn": "F-11",
+      "acceptance": "An empty database migrates to the schema the API imports."
+    },
+    {
+      "id": "P2-01",
+      "priority": "P2",
+      "kind": "Fix",
+      "title": "Add rate limits",
+      "dependsOn": "F-07",
+      "acceptance": "Import, generation, and public token routes return 429 over the limit."
+    },
+    {
+      "id": "P2-02",
+      "priority": "P2",
+      "kind": "Fix",
+      "title": "Repair Studio renderer tests",
+      "dependsOn": "F-14",
+      "acceptance": "studio-engine vitest passes."
+    },
+    {
+      "id": "P2-03",
+      "priority": "P2",
+      "kind": "Verify",
+      "title": "Runtime-verify core product flows",
+      "dependsOn": "screens marked NEEDS VERIFICATION",
+      "acceptance": "Sign-in, import, review, memory edit, story edit, share, and delete are exercised in a safe environment."
+    },
+    {
+      "id": "P3-01",
+      "priority": "P3",
+      "kind": "Build",
+      "title": "Finish or hide unfinished settings",
+      "dependsOn": "F-05, F-10, F-12",
+      "acceptance": "Coming-soon controls and stub billing are not presented as working."
+    },
+    {
+      "id": "P3-02",
+      "priority": "P3",
+      "kind": "Build",
+      "title": "Admin and mobile",
+      "dependsOn": "F-15",
+      "acceptance": "Only after P0 and P1. These apps are scaffolds today."
+    }
+  ],
+  "testsRun": {
+    "whatsapp": "11 passed",
+    "storage": "4 passed",
+    "jobQueue": "4 passed",
+    "studioEngine": "8 passed, 2 failed",
+    "ai": "22 passed, Gemini client mocked",
+    "apiUnit": "142 passed; e2e and integration files excluded by vitest.config.ts",
+    "notRun": [
+      "API integration config",
+      "Playwright (no config found)",
+      "browser walkthrough",
+      "migrations",
+      "destructive deletion"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build outputs
+.next
+out
+dist
+build
+.expo
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Turborepo
+.turbo
+
+# Testing
+coverage
+
+# Misc
+*.log
+*.tsbuildinfo
+
+# Agent / editor local state
+.kilo
+.kilocode
+.cursor
+
+# Local test storage and scratch files
+/temp/
+temp_*
+build.out
+/True
+apps/app/WhatsApp*.zip
+
+# Files containing local credentials, test tokens, or ad-hoc DB/Clerk helpers
+e2e-token.txt
+create-clerk-user.cjs
+create-session.cjs
+create-test-token.cjs
+create-test-token.mjs
+get-session-token.cjs
+run-migrations.js
+test-db.js
+test-db2.js
+test-db3.js
+test-db-verify.js
+test-run-migrations.js
+services/api/check-session.ts
+services/api/check-status.ts
+services/api/get-ids.ts

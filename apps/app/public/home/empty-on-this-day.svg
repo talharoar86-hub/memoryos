@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" role="img" aria-label="Nothing from this day yet">
+  <rect x="36" y="22" width="88" height="80" rx="18" fill="#FFF9F7" stroke="#E4E2DD" stroke-width="2"/>
+  <rect x="36" y="22" width="88" height="24" rx="18" fill="#3B1F38"/>
+  <rect x="36" y="36" width="88" height="10" fill="#3B1F38"/>
+  <circle cx="58" cy="34" r="3" fill="#E89AAE"/>
+  <circle cx="102" cy="34" r="3" fill="#E89AAE"/>
+  <path d="M80 58c6-6.4 16-3.2 16 5.6 0 9.4-16 18.4-16 18.4S64 73 64 63.6c0-8.8 10-12 16-5.6z" fill="#E89AAE"/>
+</svg>

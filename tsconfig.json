@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "paths": {
+      "@memoryos/types": ["./packages/types/src/index.ts"],
+      "@memoryos/schemas": ["./packages/schemas/src/index.ts"],
+      "@memoryos/themes": ["./packages/themes/src/index.ts"],
+      "@memoryos/utils": ["./packages/utils/src/index.ts"],
+      "@memoryos/ui": ["./packages/ui/src/index.ts"],
+      "@memoryos/api-client": ["./packages/api-client/src/index.ts"],
+      "@memoryos/auth": ["./packages/auth/src/index.ts"],
+      "@memoryos/database": ["./database/src/index.ts"],
+      "@memoryos/database/src/schema": ["./database/src/schema/index.ts"],
+      "@memoryos/memory-engine": ["./packages/memory-engine/src/index.ts"],
+      "@memoryos/story-engine": ["./packages/story-engine/src/index.ts"],
+      "@memoryos/wrapped-engine": ["./packages/wrapped-engine/src/index.ts"],
+      "@memoryos/studio-engine": ["./packages/studio-engine/src/index.ts"],
+      "@memoryos/ai": ["./services/ai/src/index.ts"],
+      "@memoryos/storage": ["./packages/storage/src/index.ts"],
+      "@memoryos/job-queue": ["./packages/job-queue/src/index.ts"],
+      "@/*": ["./apps/web/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}
